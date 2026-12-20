@@ -4,17 +4,14 @@ import {
   Phone,
   ArrowRight,
   MapPin,
-  ShieldCheck,
   BookOpen,
   Sparkles,
-  UserCheck,
 } from 'lucide-react';
 import { instituteConfig } from '../../config/instituteConfig';
 import heroPhoto1 from '../../assets/photos/photo-1.webp';
 import heroPhoto2 from '../../assets/photos/photo-2.webp';
 import heroPhoto3 from '../../assets/photos/photo-3.webp';
 import heroPhoto4 from '../../assets/photos/photo-4.webp';
-import directorPhoto from '../../assets/photos/director-pankaj-mehta.png';
 
 const heroSlides = [heroPhoto1, heroPhoto2, heroPhoto3, heroPhoto4];
 
@@ -63,13 +60,13 @@ export function HeroSection() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Copy & CTAs */}
+        <div className="max-w-3xl">
+          {/* Copy & CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-7 space-y-6"
+            className="space-y-6"
           >
             <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#D4AF37]/40 text-xs sm:text-sm font-medium text-[#F3D06B]">
               <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
@@ -120,97 +117,30 @@ export function HeroSection() {
               </a>
             </div>
 
-            {/* Address Strip */}
-            <div className="pt-4 flex items-start gap-2.5 text-sm text-slate-300">
-              <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
-              <span>{instituteConfig.contact.address.full}</span>
-            </div>
-          </motion.div>
-
-          {/* Right Column: Architectural Highlights Card (No Fake Photos) */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="lg:col-span-5"
-          >
-            <div className="relative rounded-2xl bg-gradient-to-br from-[#0F213E] to-[#081222] border border-[#D4AF37]/30 p-6 sm:p-7 shadow-2xl">
-              {/* Top Gold Accent Line */}
-              <div className="absolute inset-x-8 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
-
-              <div className="flex items-center justify-between gap-3 pb-5 border-b border-white/10">
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-[#F3D06B] font-semibold">
-                    Institute Snapshot
-                  </p>
-                  <h2 className="font-display text-xl font-bold text-white mt-0.5">
-                    {instituteConfig.identity.name}
-                  </h2>
-                </div>
-                <div className="w-11 h-11 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 flex items-center justify-center">
-                  <ShieldCheck className="w-5 h-5 text-[#F3D06B]" />
-                </div>
+            {/* Address Strip & Slide Indicators */}
+            <div className="pt-4 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-start gap-2.5 text-sm text-slate-300">
+                <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                <span>{instituteConfig.contact.address.full}</span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5">
-                {instituteConfig.highlights.map((item) => (
-                  <div
-                    key={item.label}
-                    className="rounded-xl bg-white/[0.04] border border-white/10 p-3.5 hover:border-[#D4AF37]/40 transition-colors"
-                  >
-                    <p className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
-                      {item.label}
-                    </p>
-                    <p className="text-sm font-semibold text-white mt-1">
-                      {item.value}
-                    </p>
-                    <p className="text-xs text-[#F3D06B]/85 mt-0.5">
-                      {item.sublabel}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Director Quick Bar */}
-              <div className="rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 p-4 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <img
-                    src={directorPhoto}
-                    alt={instituteConfig.identity.director.name}
-                    className="w-11 h-11 rounded-full object-cover object-top border-2 border-[#D4AF37]/70 shrink-0"
+              <div
+                className="flex items-center gap-2 shrink-0"
+                aria-label="Hero background slide indicators"
+              >
+                {heroSlides.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    aria-label={`Show hero photo ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      activeSlide === idx
+                        ? 'w-7 bg-[#D4AF37]'
+                        : 'w-2 bg-white/40 hover:bg-white/75'
+                    }`}
                   />
-                  <div>
-                    <p className="text-xs text-[#F3D06B] font-medium">
-                      {instituteConfig.identity.director.role}
-                    </p>
-                    <p className="text-sm font-semibold text-white">
-                      {instituteConfig.identity.director.name}
-                    </p>
-                  </div>
-                </div>
-                <UserCheck className="w-5 h-5 text-[#D4AF37] shrink-0" />
-              </div>
-
-              {/* Background Slideshow Indicator */}
-              <div className="mt-4 flex items-center justify-between gap-3">
-                <p className="text-[11px] text-slate-400">
-                  * Provisional overview — timings &amp; fees pending confirmation.
-                </p>
-                <div className="flex items-center gap-1.5 shrink-0" aria-label="Hero background slide indicators">
-                  {heroSlides.map((_, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => setActiveSlide(idx)}
-                      aria-label={`Show hero photo ${idx + 1}`}
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        activeSlide === idx
-                          ? 'w-5 bg-[#D4AF37]'
-                          : 'w-1.5 bg-white/30 hover:bg-white/60'
-                      }`}
-                    />
-                  ))}
-                </div>
+                ))}
               </div>
             </div>
           </motion.div>
