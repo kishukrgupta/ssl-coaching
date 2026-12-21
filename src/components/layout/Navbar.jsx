@@ -1,101 +1,134 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Phone, GraduationCap, ArrowUpRight } from 'lucide-react';
+import {
+  Menu,
+  X,
+  Phone,
+  GraduationCap,
+  ArrowRight,
+  MapPin,
+  Instagram,
+  MessageCircle,
+} from 'lucide-react';
 import { instituteConfig } from '../../config/instituteConfig';
 
 const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Courses', href: '#courses' },
-  { label: 'Director & Faculty', href: '#faculty' },
-  { label: 'Achievements', href: '#achievements' },
+  { label: 'Faculty', href: '#faculty' },
+  { label: 'Toppers', href: '#achievements' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { contact, social, whatsapp, identity } = instituteConfig;
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const whatsappUrl = `https://wa.me/${whatsapp.number}?text=${encodeURIComponent(
+    whatsapp.defaultMessage
+  )}`;
 
   return (
     <>
-      {/* Non-sticky top demo preview notice bar (scrolls away naturally) */}
-      {instituteConfig.isProvisionalDemo && (
-        <div className="bg-[#060E1C] text-slate-200 text-xs py-1.5 px-4 border-b border-[#D4AF37]/25">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <span className="flex items-center gap-2">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
-              <strong className="text-[#F3D06B] font-semibold">Demo Preview:</strong>
-              <span>{instituteConfig.provisionalBadgeText}</span>
+      {/* Non-sticky Two-Tone Top Utility Bar (Scrolls away naturally) */}
+      <div className="w-full text-white text-xs overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-12">
+          {/* Left ~30% Golden Amber */}
+          <div className="md:col-span-4 bg-[#FDA31B] text-[#0F2239] px-4 sm:px-6 py-2 flex items-center justify-between md:justify-end gap-4 font-semibold">
+            <span className="tracking-wide">Follow Us:</span>
+            <div className="flex items-center gap-2.5">
+              <a
+                href={social.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="w-6 h-6 rounded-full bg-[#0F2239]/10 hover:bg-[#0F2239] hover:text-white flex items-center justify-center transition-colors"
+              >
+                <Instagram className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="w-6 h-6 rounded-full bg-[#0F2239]/10 hover:bg-[#0F2239] hover:text-white flex items-center justify-center transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right ~70% Deep Emerald Teal */}
+          <div className="md:col-span-8 bg-[#116E63] text-white px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between md:justify-start gap-x-6 gap-y-1">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#FDA31B] shrink-0" />
+              <span>
+                {contact.address.line2}, {contact.address.city}
+              </span>
             </span>
-            <span className="hidden sm:inline text-slate-400">
-              {instituteConfig.contact.address.line2}, {instituteConfig.contact.address.city}
-            </span>
+            <a
+              href={social.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 hover:text-[#FDA31B] transition-colors"
+            >
+              <Instagram className="w-3.5 h-3.5 text-[#FDA31B] shrink-0" />
+              <span>{social.instagram.handle}</span>
+            </a>
+            <a
+              href={contact.telHref}
+              className="inline-flex items-center gap-1.5 font-semibold hover:text-[#FDA31B] transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#FDA31B] shrink-0" />
+              <span>{contact.primaryPhone}</span>
+            </a>
           </div>
         </div>
-      )}
+      </div>
 
-      <header className="sticky top-0 z-50 w-full">
-      {/* Main Navigation */}
-      <nav
-        aria-label="Primary navigation"
-        className={`transition-all duration-300 ${
-          scrolled
-            ? 'bg-[#0A1628]/95 backdrop-blur-md shadow-lg shadow-[#0A1628]/15 border-b border-[#D4AF37]/20'
-            : 'bg-[#0A1628]/90 backdrop-blur-sm border-b border-white/10'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
+      {/* Sticky Crisp White Main Navbar */}
+      <header className="sticky top-0 z-50 w-full bg-white/98 backdrop-blur-md shadow-md shadow-slate-900/5 border-b border-slate-100">
+        <nav
+          aria-label="Primary navigation"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4"
+        >
           {/* Brand Logo */}
           <a href="#top" className="flex items-center gap-3 group shrink-0">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F3D06B] via-[#D4AF37] to-[#B8911F] p-[1.5px] shadow-md shadow-[#D4AF37]/20">
-              <div className="w-full h-full rounded-[10px] bg-[#0A1628] flex items-center justify-center">
-                <GraduationCap className="w-5 h-5 text-[#F3D06B] group-hover:scale-110 transition-transform" />
-              </div>
+            <div className="w-11 h-11 rounded-[16px_16px_16px_0] bg-[#116E63] flex items-center justify-center shadow-md shadow-[#116E63]/20 group-hover:bg-[#0F2239] transition-colors">
+              <GraduationCap className="w-6 h-6 text-[#FDA31B]" />
             </div>
             <div className="flex flex-col">
-              <span className="font-display text-lg sm:text-xl font-bold text-white tracking-tight leading-none">
-                {instituteConfig.identity.name}
+              <span className="font-display text-lg sm:text-xl font-bold text-[#0F2239] tracking-tight leading-none">
+                {identity.name}
               </span>
-              <span className="text-[11px] text-[#F3D06B]/90 font-medium tracking-wider uppercase mt-0.5">
+              <span className="text-[11px] text-[#116E63] font-semibold tracking-wider uppercase mt-0.5">
                 Khagaul • Patna
               </span>
             </div>
           </a>
 
-          {/* Desktop Links */}
+          {/* Center Desktop Links */}
           <div className="hidden lg:flex items-center gap-7">
             {navLinks.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm font-medium text-slate-200 hover:text-[#F3D06B] transition-colors relative py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[2px] after:bg-[#D4AF37] hover:after:w-full after:transition-all"
+                className="text-sm font-semibold text-[#0F2239] hover:text-[#116E63] transition-colors relative py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[2px] after:bg-[#FDA31B] hover:after:w-full after:transition-all"
               >
                 {item.label}
               </a>
             ))}
           </div>
 
-          {/* Desktop CTAs */}
+          {/* Right CTA */}
           <div className="hidden md:flex items-center gap-3 shrink-0">
             <a
-              href={instituteConfig.contact.telHref}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-100 border border-white/15 hover:border-[#D4AF37]/60 hover:text-[#F3D06B] transition-colors"
-            >
-              <Phone className="w-4 h-4 text-[#D4AF37]" />
-              <span>{instituteConfig.contact.primaryPhone}</span>
-            </a>
-            <a
               href="#admission"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-gradient-to-r from-[#D4AF37] to-[#E5C158] text-[#0A1628] hover:brightness-105 shadow-md shadow-[#D4AF37]/20 transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[24px_24px_24px_0] text-sm font-bold bg-[#FDA31B] text-[#0F2239] hover:bg-[#e8900c] shadow-md shadow-[#FDA31B]/25 transition-all"
             >
               <span>Enquire Now</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4" />
             </a>
           </div>
 
@@ -105,11 +138,11 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden p-2 rounded-lg text-slate-200 hover:text-[#F3D06B] hover:bg-white/5 transition-colors"
+            className="lg:hidden p-2 rounded-lg text-[#0F2239] hover:bg-slate-100 transition-colors"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
-        </div>
+        </nav>
 
         {/* Mobile Drawer */}
         <AnimatePresence>
@@ -118,44 +151,43 @@ export function Navbar() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.22 }}
-              className="lg:hidden bg-[#0A1628] border-t border-white/10 overflow-hidden"
+              transition={{ duration: 0.2 }}
+              className="lg:hidden bg-white border-t border-slate-100 overflow-hidden"
             >
-              <div className="px-4 py-4 space-y-2">
+              <div className="px-4 py-4 space-y-1.5">
                 {navLinks.map((item) => (
                   <a
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-[#F3D06B] transition-colors"
+                    className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-[#0F2239] hover:bg-slate-50 hover:text-[#116E63] transition-colors"
                   >
                     {item.label}
                   </a>
                 ))}
-                <div className="pt-3 mt-3 border-t border-white/10 grid grid-cols-2 gap-2.5">
+                <div className="pt-3 mt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5">
                   <a
-                    href={instituteConfig.contact.telHref}
+                    href={contact.telHref}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-sm font-medium text-white border border-white/20"
+                    className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-[18px_18px_18px_0] text-sm font-semibold text-white bg-[#116E63]"
                   >
-                    <Phone className="w-4 h-4 text-[#D4AF37]" />
+                    <Phone className="w-4 h-4 text-[#FDA31B]" />
                     <span>Call Now</span>
                   </a>
                   <a
                     href="#admission"
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-sm font-semibold bg-[#D4AF37] text-[#0A1628]"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-[18px_18px_18px_0] text-sm font-bold bg-[#FDA31B] text-[#0F2239]"
                   >
-                    <span>Admission</span>
-                    <ArrowUpRight className="w-4 h-4" />
+                    <span>Enquire Now</span>
+                    <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-      </nav>
-    </header>
+      </header>
     </>
   );
 }

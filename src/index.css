@@ -3,13 +3,13 @@
 @theme {
   --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --color-navy-950: #060e1c;
-  --color-navy-900: #0a1628;
-  --color-navy-800: #0f213e;
-  --color-navy-700: #162d50;
-  --color-gold-400: #f3d06b;
-  --color-gold-500: #d4af37;
-  --color-gold-600: #b8911f;
+  --color-navy-950: #0a1829;
+  --color-navy-900: #0f2239;
+  --color-navy-800: #162e4d;
+  --color-teal-700: #0d5950;
+  --color-teal-600: #116e63;
+  --color-amber-500: #fda31b;
+  --color-amber-600: #e8900c;
 }
 
 @layer base {
