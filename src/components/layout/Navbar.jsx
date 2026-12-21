@@ -23,8 +23,8 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full">
-      {/* Subtle provisional demo notice bar */}
+    <>
+      {/* Non-sticky top demo preview notice bar (scrolls away naturally) */}
       {instituteConfig.isProvisionalDemo && (
         <div className="bg-[#060E1C] text-slate-200 text-xs py-1.5 px-4 border-b border-[#D4AF37]/25">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
@@ -40,6 +40,7 @@ export function Navbar() {
         </div>
       )}
 
+      <header className="sticky top-0 z-50 w-full">
       {/* Main Navigation */}
       <nav
         aria-label="Primary navigation"
@@ -155,5 +156,6 @@ export function Navbar() {
         </AnimatePresence>
       </nav>
     </header>
+    </>
   );
 }

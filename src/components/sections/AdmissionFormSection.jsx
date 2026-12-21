@@ -59,12 +59,29 @@ export function AdmissionFormSection({ preselectedCourse }) {
   };
 
   const buildWhatsAppLink = () => {
-    const text = `Hello ${instituteConfig.identity.name}, I would like to enquire for admission.%0AStudent: ${encodeURIComponent(
-      form.studentName || 'N/A'
-    )}%0AClass/Batch: ${encodeURIComponent(form.studentClass)}%0ABoard: ${encodeURIComponent(
-      form.board
-    )}%0APhone: ${encodeURIComponent(form.phone || 'N/A')}`;
-    return `https://wa.me/${instituteConfig.whatsapp.number}?text=${text}`;
+    const hasTypedDetails =
+      form.studentName.trim() ||
+      form.parentName.trim() ||
+      form.phone.trim() ||
+      form.message.trim();
+
+    if (!hasTypedDetails) {
+      return `https://wa.me/${instituteConfig.whatsapp.number}?text=${encodeURIComponent(
+        instituteConfig.whatsapp.defaultMessage
+      )}`;
+    }
+
+    const lines = [`Hello ${instituteConfig.identity.name}, I would like to enquire for admission.`];
+    if (form.studentName.trim()) lines.push(`Student Name: ${form.studentName.trim()}`);
+    if (form.parentName.trim()) lines.push(`Parent/Guardian: ${form.parentName.trim()}`);
+    if (form.phone.trim()) lines.push(`Mobile: ${form.phone.trim()}`);
+    if (form.studentClass.trim()) lines.push(`Class/Batch: ${form.studentClass.trim()}`);
+    if (form.board.trim()) lines.push(`Board: ${form.board.trim()}`);
+    if (form.message.trim()) lines.push(`Message: ${form.message.trim()}`);
+
+    return `https://wa.me/${instituteConfig.whatsapp.number}?text=${encodeURIComponent(
+      lines.join('\n')
+    )}`;
   };
 
   return (
@@ -103,10 +120,10 @@ export function AdmissionFormSection({ preselectedCourse }) {
 
           {/* Right Form */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.5 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.35 }}
             className="lg:col-span-7"
           >
             <div className="rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-8 shadow-sm">
@@ -116,12 +133,12 @@ export function AdmissionFormSection({ preselectedCourse }) {
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h3 className="font-display text-2xl font-bold text-[#0A1628]">
-                    Enquiry Recorded (Demo)
+                    Enquiry Recorded
                   </h3>
                   <p className="text-sm text-slate-600 max-w-md mx-auto">
-                    Thank you! Your enquiry has been saved to the local demo
-                    queue. You can inspect it anytime using the{' '}
-                    <strong>Admin Preview</strong> in the footer.
+                    Thank you! Your enquiry has been saved to the local queue.
+                    You can inspect it anytime using the{' '}
+                    <strong>Future Admin Panel Preview</strong> in the footer.
                   </p>
                   <button
                     type="button"
@@ -289,11 +306,7 @@ export function AdmissionFormSection({ preselectedCourse }) {
                         className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors"
                       >
                         <MessageCircle className="w-4 h-4" />
-                        <span>
-                          {instituteConfig.whatsapp.isVerified
-                            ? 'Send via WhatsApp'
-                            : 'Send via WhatsApp (Provisional)'}
-                        </span>
+                        <span>Send via WhatsApp</span>
                       </a>
                     )}
                   </div>

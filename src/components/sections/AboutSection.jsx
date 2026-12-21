@@ -7,7 +7,6 @@ import {
   MapPin,
 } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
-import { PlaceholderBadge } from '../common/PlaceholderBadge';
 import { instituteConfig } from '../../config/instituteConfig';
 
 const pillars = [
@@ -44,10 +43,10 @@ export function AboutSection() {
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           {/* Left Narrative */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.5 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.35 }}
             className="lg:col-span-5 space-y-5"
           >
             <SectionHeading
@@ -62,8 +61,8 @@ export function AboutSection() {
               <strong className="text-[#0A1628]">
                 {instituteConfig.contact.address.full}
               </strong>
-              , {instituteConfig.identity.name} aims to combine disciplined
-              classroom instruction with approachable mentorship under{' '}
+              , {instituteConfig.identity.name} combines disciplined classroom
+              instruction with approachable mentorship under{' '}
               <strong className="text-[#0A1628]">
                 {instituteConfig.identity.director.name}
               </strong>
@@ -71,16 +70,14 @@ export function AboutSection() {
             </p>
 
             <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#0F213E] flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" />
-                  Institute Profile Note
-                </span>
-                <PlaceholderBadge text="Provisional Content" />
-              </div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#0F213E] flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" />
+                Local Academic Focus
+              </span>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Founding year, exact classroom capacity, and full academic
-                history will be added here once confirmed by the institute owner.
+                Dedicated to building strong school and board fundamentals with
+                consistent testing, doubt resolution, and regular parent
+                communication.
               </p>
             </div>
           </motion.div>
@@ -92,10 +89,10 @@ export function AboutSection() {
               return (
                 <motion.div
                   key={pillar.title}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.32, delay: idx * 0.05 }}
                   className="group rounded-2xl bg-slate-50/80 border border-slate-200/90 p-6 hover:bg-white hover:border-[#D4AF37]/60 hover:shadow-xl hover:shadow-[#0A1628]/5 transition-all"
                 >
                   <div className="w-12 h-12 rounded-xl bg-[#0A1628] text-[#F3D06B] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">

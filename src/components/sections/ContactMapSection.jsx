@@ -1,6 +1,5 @@
 import { MapPin, Phone, Clock, ExternalLink } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
-import { PlaceholderBadge } from '../common/PlaceholderBadge';
 import { instituteConfig } from '../../config/instituteConfig';
 
 export function ContactMapSection() {
@@ -15,13 +14,15 @@ export function ContactMapSection() {
 
         <div className="mt-12 grid lg:grid-cols-12 gap-8 items-stretch">
           {/* Contact Card */}
-          <div className="lg:col-span-5 rounded-3xl bg-[#0A1628] text-white p-7 sm:p-8 flex flex-col justify-between border border-[#D4AF37]/30 shadow-xl">
+          <div className="lg:col-span-5 h-full rounded-3xl bg-[#0A1628] text-white p-7 sm:p-8 flex flex-col justify-between border border-[#D4AF37]/30 shadow-xl">
             <div className="space-y-6">
-              <div className="flex items-center justify-between gap-2">
+              <div>
                 <h3 className="font-display text-2xl font-bold text-white">
                   Institute Contact
                 </h3>
-                <PlaceholderBadge text="Provisional Details" dark />
+                <p className="text-xs text-[#F3D06B]/85 mt-1">
+                  Visit our Khagaul centre or call for batch enquiries
+                </p>
               </div>
 
               <div className="space-y-5">
@@ -93,11 +94,11 @@ export function ContactMapSection() {
           </div>
 
           {/* Google Maps Embed */}
-          <div className="lg:col-span-7 rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-sm min-h-[340px]">
+          <div className="lg:col-span-7 h-full rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-sm min-h-[380px]">
             <iframe
               title="S.S.L Coaching Khagaul Patna Location Map"
               src={instituteConfig.maps.embedUrl}
-              className="w-full h-full min-h-[360px] border-0"
+              className="w-full h-full min-h-[380px] border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen

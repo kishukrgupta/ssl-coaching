@@ -1,4 +1,4 @@
-import { Trophy, Award, Sparkles, UserCheck } from 'lucide-react';
+import { Trophy, Award, Sparkles } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
 import { achievementsData } from '../../data/achievementsData';
 
@@ -8,16 +8,15 @@ function AchievementCard({ item }) {
       <div className="flex items-center justify-between gap-2 mb-4">
         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[11px] font-semibold text-[#F3D06B]">
           <Trophy className="w-3 h-3" />
-          {item.slotLabel}
-        </span>
-        <span className="px-2.5 py-1 rounded-md bg-white/10 text-[11px] font-semibold text-slate-200">
           {item.scoreBadge}
+        </span>
+        <span className="px-2 py-0.5 rounded bg-white/10 text-[10px] font-medium text-slate-300">
+          Sample Preview
         </span>
       </div>
 
-      {/* Student Photo Placeholder (No fake student portraits) */}
       <div className="flex items-center gap-3.5 mb-4">
-        <div className="w-14 h-14 rounded-xl bg-[#162D50] border border-dashed border-[#D4AF37]/50 flex items-center justify-center shrink-0">
+        <div className="w-14 h-14 rounded-xl bg-[#162D50] border border-[#D4AF37]/50 flex items-center justify-center shrink-0">
           {item.image ? (
             <img
               src={item.image}
@@ -25,7 +24,9 @@ function AchievementCard({ item }) {
               className="w-full h-full object-cover rounded-xl"
             />
           ) : (
-            <UserCheck className="w-6 h-6 text-[#F3D06B]/80" />
+            <span className="font-display text-lg font-bold text-[#F3D06B]">
+              {item.initials}
+            </span>
           )}
         </div>
         <div>
@@ -47,7 +48,6 @@ function AchievementCard({ item }) {
 }
 
 export function AchievementsMarquee() {
-  // Duplicate items to create a seamless infinite right-to-left loop
   const trackItems = [...achievementsData, ...achievementsData];
 
   return (
@@ -60,13 +60,12 @@ export function AchievementsMarquee() {
           light
           eyebrow="Student Achievements Showcase"
           title="Merit & Toppers Wall"
-          subtitle="Automatically scrolling achievement cards (right to left). Hover or tap to pause. Authentic student results and photos will be populated once verified by the owner."
+          subtitle="Celebrating academic dedication and board exam excellence. Hover or tap any card to pause."
         />
       </div>
 
       {/* Marquee Track */}
       <div className="marquee-wrapper relative w-full overflow-hidden py-2">
-        {/* Edge fade masks */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-[#0A1628] to-transparent z-10"
@@ -87,8 +86,8 @@ export function AchievementsMarquee() {
         <p className="inline-flex items-center gap-2 text-xs text-slate-400">
           <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
           <span>
-            Strict Authenticity Policy: Zero fabricated scores or stock student
-            portraits — ready for verified S.S.L Coaching results.
+            Sample preview cards — ready to showcase verified S.S.L Coaching
+            board toppers and merit holders.
           </span>
         </p>
       </div>

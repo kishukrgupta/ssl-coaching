@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { Award, User, Quote, Sparkles } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
-import { PlaceholderBadge } from '../common/PlaceholderBadge';
 import { instituteConfig } from '../../config/instituteConfig';
 import { facultyData } from '../../data/facultyData';
 import directorPhoto from '../../assets/photos/director-pankaj-mehta.png';
@@ -15,15 +14,15 @@ export function FacultySection() {
         <SectionHeading
           eyebrow="Leadership & Faculty"
           title="Guided by Dedicated Mentorship"
-          subtitle="Authentic faculty profiles and portrait photographs will be published here after verification from the institute."
+          subtitle="Experienced academic guidance focused on conceptual clarity, discipline, and individual student growth."
         />
 
         {/* Featured Director Card */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.5 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.35 }}
           className="mt-12 rounded-3xl bg-gradient-to-br from-[#0A1628] via-[#0F213E] to-[#0A1628] text-white p-7 sm:p-10 border border-[#D4AF37]/35 shadow-2xl"
         >
           <div className="grid lg:grid-cols-12 gap-8 items-center">
@@ -45,17 +44,14 @@ export function FacultySection() {
                   <Award className="w-3.5 h-3.5" />
                   {director.role}
                 </span>
-                {director.isProvisional && (
-                  <PlaceholderBadge text="Provisional Profile" dark />
-                )}
               </div>
 
               <div>
                 <h3 className="font-display text-3xl sm:text-4xl font-bold text-white">
                   {director.name}
                 </h3>
-                <p className="text-sm text-slate-300 mt-1">
-                  {director.qualificationPlaceholder}
+                <p className="text-sm text-[#F3D06B]/85 mt-1">
+                  {instituteConfig.identity.name} • Khagaul, Patna
                 </p>
               </div>
 
@@ -74,10 +70,10 @@ export function FacultySection() {
           {facultyData.map((member, idx) => (
             <motion.div
               key={member.id}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.32, delay: idx * 0.05 }}
               className="rounded-2xl bg-slate-50 border border-slate-200 p-6 flex flex-col justify-between"
             >
               <div>
@@ -85,7 +81,9 @@ export function FacultySection() {
                   <div className="w-14 h-14 rounded-2xl bg-[#0A1628] border border-[#D4AF37]/40 flex items-center justify-center text-[#F3D06B] font-display text-xl font-bold">
                     {member.initials || <User className="w-6 h-6" />}
                   </div>
-                  <PlaceholderBadge text="Faculty Slot" />
+                  <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#0A1628]/5 text-[#0F213E] border border-[#D4AF37]/30">
+                    Dedicated Mentor
+                  </span>
                 </div>
 
                 <h4 className="font-display text-lg font-bold text-[#0A1628]">

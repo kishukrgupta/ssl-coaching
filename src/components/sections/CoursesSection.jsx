@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { BookOpen, CheckCircle2, ArrowRight, Layers } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
-import { PlaceholderBadge } from '../common/PlaceholderBadge';
 import { courseCategories, coursesData } from '../../data/coursesData';
 
 export function CoursesSection({ onSelectCourse }) {
@@ -19,7 +18,7 @@ export function CoursesSection({ onSelectCourse }) {
         <SectionHeading
           eyebrow="Courses & Class-Wise Education"
           title="Structured Batches for Every Academic Stage"
-          subtitle="Explore our class-wise learning tracks. Exact subjects, boards, and batch timings are configurable and pending final owner confirmation."
+          subtitle="Explore our class-wise learning tracks tailored for school excellence and board exam readiness."
         />
 
         {/* Category Filter Tabs */}
@@ -48,19 +47,21 @@ export function CoursesSection({ onSelectCourse }) {
           {filteredCourses.map((course, idx) => (
             <motion.article
               key={course.id}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.4, delay: idx * 0.06 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.32, delay: idx * 0.04 }}
               className="flex flex-col justify-between rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-[#D4AF37]/60 transition-all"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0F213E]">
-                    <Layers className="w-4 h-4 text-[#D4AF37]" />
-                    <span>{course.boards}</span>
+                <div className="flex items-center justify-between gap-3 mb-4 min-h-[28px]">
+                  <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0F213E] min-w-0">
+                    <Layers className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                    <span className="truncate">{course.boards}</span>
                   </div>
-                  <PlaceholderBadge text={course.badge} />
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap shrink-0 bg-[#0A1628]/5 text-[#0F213E] border border-[#D4AF37]/40">
+                    {course.badge}
+                  </span>
                 </div>
 
                 <h3 className="font-display text-2xl font-bold text-[#0A1628]">

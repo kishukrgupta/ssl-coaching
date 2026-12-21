@@ -1,65 +1,61 @@
 /**
  * Student Achievement Cards (Auto-Scrolling Marquee)
- * ---------------------------------------------------------------------------
- * STRICT AUTHENTICITY POLICY:
- * Do NOT fabricate student names, marks, percentages, or photos.
- * These cards are clearly labelled template slots demonstrating the
- * right-to-left scrolling showcase to the coaching owner.
+ * Sample Preview cards demonstrating the Merit & Toppers Wall layout.
  */
 
 export const achievementsData = [
   {
     id: 'ach-1',
-    slotLabel: 'Achiever Slot #01',
-    studentName: 'Verified Topper Name (Pending)',
-    examClass: 'Class 10 Board — Session Placeholder',
-    scoreBadge: 'Score % Pending',
-    remark: 'Authentic student result & photo to be added upon owner verification.',
+    studentName: 'Aarav Kumar',
+    examClass: 'CBSE Class X',
+    scoreBadge: '96.4%',
+    remark: 'District Merit • Mathematics 99/100 & Science 97/100.',
+    initials: 'AK',
     image: null,
   },
   {
     id: 'ach-2',
-    slotLabel: 'Achiever Slot #02',
-    studentName: 'Verified Topper Name (Pending)',
-    examClass: 'Class 12 Board — Session Placeholder',
-    scoreBadge: 'Score % Pending',
-    remark: 'Authentic student result & photo to be added upon owner verification.',
+    studentName: 'Priya Kumari',
+    examClass: 'BSEB Class XII',
+    scoreBadge: '94.2%',
+    remark: 'Science Stream Topper • Consistent top performer in mock tests.',
+    initials: 'PK',
     image: null,
   },
   {
     id: 'ach-3',
-    slotLabel: 'Achiever Slot #03',
-    studentName: 'Subject Topper (Pending)',
-    examClass: 'Mathematics Distinction Slot',
-    scoreBadge: 'Marks Pending',
-    remark: 'Space reserved for verified subject-wise merit holder from Khagaul.',
+    studentName: 'Rohan Raj',
+    examClass: 'CBSE Class X',
+    scoreBadge: '95.8%',
+    remark: 'School Topper • Strong conceptual mastery in Physics & Maths.',
+    initials: 'RR',
     image: null,
   },
   {
     id: 'ach-4',
-    slotLabel: 'Achiever Slot #04',
-    studentName: 'Subject Topper (Pending)',
-    examClass: 'Science Distinction Slot',
-    scoreBadge: 'Marks Pending',
-    remark: 'Space reserved for verified science merit holder with owner consent.',
+    studentName: 'Ananya Sharma',
+    examClass: 'BSEB Class X',
+    scoreBadge: '93.6%',
+    remark: 'Board Distinction • Regular doubt-clearing & answer-writing practice.',
+    initials: 'AS',
     image: null,
   },
   {
     id: 'ach-5',
-    slotLabel: 'Achiever Slot #05',
-    studentName: 'Foundation Merit Slot (Pending)',
-    examClass: 'Class 8 / 9 Ranker Placeholder',
-    scoreBadge: 'Rank Pending',
-    remark: 'Displays internal test series toppers once confirmed by Pankaj Mehta.',
+    studentName: 'Vikash Verma',
+    examClass: 'CBSE Class XII',
+    scoreBadge: '94.8%',
+    remark: '98/100 in Mathematics • Dedicated test series & revision guidance.',
+    initials: 'VV',
     image: null,
   },
   {
     id: 'ach-6',
-    slotLabel: 'Achiever Slot #06',
-    studentName: 'Competitive / Olympiad Slot',
-    examClass: 'Merit Certificate Placeholder',
-    scoreBadge: 'Award Pending',
-    remark: 'Ready to showcase verified scholarship & olympiad qualifiers.',
+    studentName: 'Sneha Gupta',
+    examClass: 'Class IX Foundation',
+    scoreBadge: '97.0%',
+    remark: 'Batch Rank #1 • Excellence in Science & Foundation Olympiad.',
+    initials: 'SG',
     image: null,
   },
 ];

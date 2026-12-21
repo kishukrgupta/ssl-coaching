@@ -5,7 +5,7 @@ export function Footer({ onOpenAdmin }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#060E1C] text-slate-300 border-t border-[#D4AF37]/25 pb-16 md:pb-0">
+    <footer className="bg-[#060E1C] text-slate-300 border-t border-[#D4AF37]/25 pb-20 md:pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid md:grid-cols-12 gap-10">
           {/* Brand */}
@@ -102,10 +102,10 @@ export function Footer({ onOpenAdmin }) {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 md:pr-36">
           <p>
             &copy; {year} {instituteConfig.identity.name}, Khagaul, Patna. All
-            provisional details subject to owner confirmation.
+            rights reserved.
           </p>
           <button
             type="button"

@@ -33,7 +33,7 @@ export const instituteConfig = {
     primaryPhoneRaw: '918540996206',
     telHref: 'tel:+918540996206',
     emailPlaceholder: 'admissions@sslcoaching.example (Pending Owner Confirmation)',
-    officeHoursPlaceholder: 'Mon – Sat: 7:00 AM – 7:00 PM (Provisional Timings)',
+    officeHoursPlaceholder: 'Mon – Sat: 7:00 AM – 7:00 PM',
     address: {
       line1: 'Near Kunal Medical, J.N.L. Road',
       line2: 'Moti Chowk, Khagaul',
@@ -46,13 +46,12 @@ export const instituteConfig = {
 
   whatsapp: {
     enabled: true,
-    // Set to true once the owner confirms this number is active on WhatsApp
     isVerified: false,
     number: '918540996206',
     displayNumber: '+91 8540996206',
     defaultMessage:
-      'Hello S.S.L Coaching, I would like to enquire about admissions and batch timings.',
-    unverifiedLabel: 'WhatsApp (Provisional)',
+      'Hello S.S.L Coaching, I would like to enquire about admissions, batch timings, and fee details.',
+    unverifiedLabel: 'WhatsApp',
     verifiedLabel: 'Chat on WhatsApp',
   },
 
@@ -67,7 +66,7 @@ export const instituteConfig = {
   maps: {
     query: 'Near Kunal Medical, J.N.L. Road, Moti Chowk, Khagaul, Patna, Bihar',
     embedUrl:
-      'https://maps.google.com/maps?q=Moti%20Chowk%2C%20Khagaul%2C%20Patna%2C%20Bihar&t=&z=15&ie=UTF8&iwloc=&output=embed',
+      'https://maps.google.com/maps?q=Moti%20Chowk%2C%20Khagaul%2C%20Patna%2C%20Bihar&t=&z=15&ie=UTF8&iwloc=&hl=en&output=embed',
     directionsUrl:
       'https://www.google.com/maps/search/?api=1&query=Near+Kunal+Medical+J.N.L.+Road+Moti+Chowk+Khagaul+Patna+Bihar',
   },

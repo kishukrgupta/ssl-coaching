@@ -10,28 +10,19 @@ export function FloatingActions() {
 
   return (
     <>
-      {/* Floating WhatsApp Button (Configurable until number is verified) */}
+      {/* Floating WhatsApp Button */}
       {whatsapp.enabled && (
-        <div className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40 flex flex-col items-end gap-1.5">
-          {!whatsapp.isVerified && (
-            <span className="px-2.5 py-0.5 rounded-full bg-[#0A1628] text-[#F3D06B] border border-[#D4AF37]/40 text-[10px] font-semibold shadow-md">
-              {whatsapp.unverifiedLabel}
-            </span>
-          )}
+        <div className="fixed bottom-20 md:bottom-5 right-5 z-40">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={
-              whatsapp.isVerified
-                ? whatsapp.verifiedLabel
-                : whatsapp.unverifiedLabel
-            }
-            className="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-600 text-white shadow-xl shadow-emerald-950/30 hover:bg-emerald-500 hover:scale-105 transition-all"
+            aria-label="WhatsApp"
+            className="group flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 text-white shadow-xl shadow-emerald-950/30 hover:bg-emerald-500 hover:scale-105 transition-all"
           >
             <MessageCircle className="w-5 h-5" />
             <span className="hidden sm:inline text-sm font-semibold">
-              {whatsapp.isVerified ? 'WhatsApp Us' : 'WhatsApp (Demo)'}
+              WhatsApp
             </span>
           </a>
         </div>

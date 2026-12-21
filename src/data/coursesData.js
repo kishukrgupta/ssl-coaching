@@ -1,7 +1,5 @@
 /**
- * Class-wise Education & Course Offerings (Configurable / Provisional)
- * All subjects, schedules, and boards are structured for demo pitch and
- * should be confirmed by the institute owner.
+ * Class-wise Education & Course Offerings (Configurable)
  */
 
 export const courseCategories = [
@@ -15,37 +13,37 @@ export const coursesData = [
   {
     id: 'class-6-8-foundation',
     category: 'foundation',
-    badge: 'Provisional Curriculum',
+    badge: 'Foundation',
     title: 'Foundation Batch (Class 6, 7 & 8)',
-    boards: 'CBSE / BSEB / ICSE (To Be Confirmed)',
+    boards: 'CBSE / BSEB / ICSE',
     subjects: ['Mathematics', 'Science', 'English', 'Social Studies'],
     description:
-      'Strong conceptual base building, NCERT alignment, regular weekly worksheets, and habit formation for young learners.',
+      'Strong conceptual base building, NCERT alignment, regular weekly worksheets, and disciplined study habits for young learners.',
     highlights: [
       'Concept clarity from fundamentals',
       'Weekly progress checks & notebook review',
-      'Batch timings: Pending owner confirmation',
+      'Small-batch personalised guidance',
     ],
   },
   {
     id: 'class-9-foundation',
     category: 'secondary',
-    badge: 'Provisional Curriculum',
+    badge: 'Pre-Board',
     title: 'Class 9 — Pre-Board Excellence',
     boards: 'CBSE & Bihar Board (BSEB)',
     subjects: ['Mathematics', 'Science (Physics, Chem, Bio)', 'English'],
     description:
-      'Bridging middle school to board-level rigor with structured notes, numerical problem solving, and periodic tests.',
+      'Bridging middle school to board-level rigour with structured notes, numerical problem solving, and periodic tests.',
     highlights: [
       'Chapter-wise test series',
       'Dedicated doubt-clearing sessions',
-      'Batch timings: Pending owner confirmation',
+      'Regular concept revision & practice',
     ],
   },
   {
     id: 'class-10-board',
     category: 'secondary',
-    badge: 'Flagship Batch (Provisional)',
+    badge: 'Flagship Batch',
     title: 'Class 10 — Board Target Batch',
     boards: 'CBSE & Bihar Board (BSEB)',
     subjects: ['Mathematics', 'Science', 'Social Science', 'English'],
@@ -54,22 +52,22 @@ export const coursesData = [
     highlights: [
       'Model paper & answer-writing practice',
       'Parent-teacher performance updates',
-      'Batch timings: Pending owner confirmation',
+      'Full-syllabus mock board evaluations',
     ],
   },
   {
     id: 'class-11-12-senior',
     category: 'senior',
-    badge: 'Streams Pending Confirmation',
+    badge: 'Streams on Enquiry',
     title: 'Class 11 & 12 — Senior Secondary',
-    boards: 'CBSE & BSEB (Science / Stream Details Pending)',
-    subjects: ['Core Subjects (To Be Confirmed by Owner)'],
+    boards: 'CBSE & BSEB',
+    subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Commerce'],
     description:
-      'Focused board and competitive readiness with in-depth topic coverage, regular evaluations, and personalized guidance.',
+      'Focused board and competitive readiness with in-depth topic coverage, regular evaluations, and personalised guidance.',
     highlights: [
-      'Stream & subject list to be finalized by owner',
+      'Subject & stream options on enquiry',
       'Concept + numerical mastery',
-      'Batch timings: Pending owner confirmation',
+      'Board & entrance-oriented test series',
     ],
   },
 ];

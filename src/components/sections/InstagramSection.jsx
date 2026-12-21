@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { Instagram, ExternalLink, Video, BookOpen, Bell } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
-import { PlaceholderBadge } from '../common/PlaceholderBadge';
 import { instituteConfig } from '../../config/instituteConfig';
 
 const instagramPreviewSlots = [
@@ -50,9 +49,6 @@ export function InstagramSection() {
                   <span>Follow {instagram.handle}</span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
-                {instagram.isProvisional && (
-                  <PlaceholderBadge text="Handle Provisional" dark />
-                )}
               </div>
             </div>
 
@@ -65,10 +61,10 @@ export function InstagramSection() {
                     href={instagram.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    initial={{ opacity: 0, y: 14 }}
+                    initial={{ opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: idx * 0.08 }}
+                    viewport={{ once: true, amount: 0.1 }}
+                    transition={{ duration: 0.3, delay: idx * 0.05 }}
                     className="group rounded-2xl bg-white/[0.06] border border-white/15 p-5 hover:border-[#D4AF37]/60 hover:bg-white/[0.1] transition-all flex flex-col justify-between"
                   >
                     <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center mb-4">

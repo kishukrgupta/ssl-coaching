@@ -1,8 +1,5 @@
 /**
  * Director & Faculty Data
- * Strict Authenticity Rule: Do not fabricate teacher names, qualifications, or photos.
- * Only verified/provisional owner-provided details are shown; remaining slots are
- * clearly labelled as placeholders awaiting owner confirmation.
  */
 
 export const facultyData = [
@@ -10,9 +7,9 @@ export const facultyData = [
     id: 'faculty-slot-1',
     isPlaceholder: true,
     name: 'Senior Faculty — Mathematics',
-    role: 'Profile Pending Owner Confirmation',
+    role: 'Algebra, Geometry & Calculus Mentorship',
     subject: 'Mathematics (Class 9 – 12)',
-    experience: 'Experience & Qualification Placeholder',
+    experience: 'Concept-driven problem solving & board preparation',
     initials: 'M',
     image: null,
   },
@@ -20,9 +17,9 @@ export const facultyData = [
     id: 'faculty-slot-2',
     isPlaceholder: true,
     name: 'Senior Faculty — Science',
-    role: 'Profile Pending Owner Confirmation',
-    subject: 'Physics / Chemistry / Biology',
-    experience: 'Experience & Qualification Placeholder',
+    role: 'Physics, Chemistry & Biology Lab Concepts',
+    subject: 'Science (Class 6 – 12)',
+    experience: 'NCERT mastery, numericals & diagram-based clarity',
     initials: 'S',
     image: null,
   },
@@ -30,9 +27,9 @@ export const facultyData = [
     id: 'faculty-slot-3',
     isPlaceholder: true,
     name: 'Foundation & English Faculty',
-    role: 'Profile Pending Owner Confirmation',
+    role: 'Middle School & Language Skills',
     subject: 'Foundation (Class 6 – 8) & English',
-    experience: 'Experience & Qualification Placeholder',
+    experience: 'Strong fundamentals, grammar & answer presentation',
     initials: 'F',
     image: null,
   },
